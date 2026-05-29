@@ -1,11 +1,17 @@
 import { parseFloat_ } from '../lib/calculations'
 
+function decimalFeetToDisplay(totalFeet) {
+  const feet = Math.floor(totalFeet)
+  const inches = Math.round((totalFeet - feet) * 12 * 10000) / 10000
+  if (inches === 0) return `${feet}'`
+  const inchStr = inches.toFixed(3).replace(/\.?0+$/, '')
+  return `${feet}' ${inchStr}"`
+}
+
 function formatValue(raw) {
   const v = parseFloat_(raw)
   if (v == null) return raw
-  if (Math.abs(v - Math.round(v)) < 1e-9) return Math.round(v).toLocaleString('en-US')
-  return v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 3 })
-    .replace(/\.?0+$/, '')
+  return decimalFeetToDisplay(v)
 }
 
 function TextInput({ value, onChange, onBlur, placeholder }) {
@@ -68,7 +74,7 @@ export default function InputSection({
                   value={innerD}
                   onChange={setInnerD}
                   onBlur={v => handleBlur(v, setInnerD)}
-                  placeholder="e.g. 4"
+                  placeholder="e.g. 4' 6&quot; or 4.5"
                 />
               </td>
               <td className="py-1.5">
@@ -76,7 +82,7 @@ export default function InputSection({
                   value={outerD}
                   onChange={setOuterD}
                   onBlur={v => handleBlur(v, setOuterD)}
-                  placeholder="e.g. 5"
+                  placeholder="e.g. 4' 6&quot; or 4.5"
                 />
               </td>
             </tr>
@@ -87,7 +93,7 @@ export default function InputSection({
                   value={innerL}
                   onChange={setInnerL}
                   onBlur={v => handleBlur(v, setInnerL)}
-                  placeholder="e.g. 8"
+                  placeholder="e.g. 8' or 8' 6&quot;"
                 />
               </td>
               <td className="py-1.5">
@@ -95,7 +101,7 @@ export default function InputSection({
                   value={outerL}
                   onChange={setOuterL}
                   onBlur={v => handleBlur(v, setOuterL)}
-                  placeholder="e.g. 9"
+                  placeholder="e.g. 9' or 9' 6&quot;"
                 />
               </td>
             </tr>

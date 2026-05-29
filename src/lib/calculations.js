@@ -6,6 +6,16 @@ export function parseFloat_(s) {
   if (s == null) return null
   s = String(s).trim().replace(/,/g, '')
   if (s === '' || s === '-' || s === '.' || s === '-.') return null
+
+  // feet'inches"  →  4'6"  or  4'6
+  let m = s.match(/^(\d+(?:\.\d+)?)'(\d+(?:\.\d+)?)"?$/)
+  if (m) return parseFloat(m[1]) + parseFloat(m[2]) / 12
+
+  // two numbers separated by space or dash  →  "4 6"  "4-6"  "4 ft 6 in"
+  m = s.match(/^(\d+(?:\.\d+)?)\s*(?:ft\.?|feet|')?\s*[-\s]\s*(\d+(?:\.\d+)?)\s*(?:"|in\.?|inch(?:es?)?)?$/i)
+  if (m) return parseFloat(m[1]) + parseFloat(m[2]) / 12
+
+  // plain decimal / integer
   const v = Number(s)
   return isNaN(v) ? null : v
 }
